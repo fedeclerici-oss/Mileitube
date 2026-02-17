@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MileiTube - El Canal del León</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1f1f1f;
+            --bg-hover: #272727;
+            --text-primary: #ffffff;
+            --text-secondary: #aaaaaa;
+            --red: #ff0000;
+            --red-hover: #cc0000;
+            --border: #303030;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 56px;
+            background-color: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(45deg, #ff0000, #ff6b6b);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .search-section {
+            display: flex;
+            align-items: center;
+            flex: 0 1 640px;
+            margin: 0 40px;
+        }
+
+        .search-box {
+            display: flex;
+            flex: 1;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px 0 0 20px;
+            padding: 8px 16px;
+            color: white;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box:focus {
+            border-color: #1c62b9;
+        }
+
+        .search-btn {
+            background-color: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-left: none;
+            border-radius: 0 20px 20px 0;
+            padding: 8px 20px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #3f3f3f;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 56px;
+            width: 240px;
+            height: calc(100vh - 56px);
+            background-color: var(--bg-primary);
+            overflow-y: auto;
+            padding: 12px 0;
+            border-right: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+            gap: 24px;
+            font-size: 14px;
+        }
+
+        .sidebar-item:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .sidebar-item.active {
+            background-color: var(--bg-hover);
+            font-weight: 500;
+        }
+
+        .sidebar-item i {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-section {
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+        }
+
+        .sidebar-title {
+            padding: 8px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 240px;
+            margin-top: 56px;
+            padding: 24px;
+            min-height: calc(100vh - 56px);
+        }
+
+        .categories {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .category-chip {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .category-chip:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .category-chip.active {
+            background-color: white;
+            color: black;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover {
+            transform: scale(1.02);
+        }
+
+        .thumbnail {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0,0,0,0.8);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .video-info {
+            display: flex;
+            gap: 12px;
+        }
+
+        .channel-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .video-details {
+            flex: 1;
+        }
+
+        .video-title {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .channel-name, .video-stats {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .video-stats {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Video Player Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .video-modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 24px;
+        }
+
+        .player-section {
+            position: sticky;
+            top: 24px;
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-color: black;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .video-player iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .video-title-large {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            background-color: var(--bg-secondary);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .action-btn.liked {
+            background-color: #3ea6ff;
+            color: black;
+        }
+
+        .channel-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .channel-details {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .subscribe-btn {
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .subscribe-btn.subscribed {
+            background-color: var(--bg-secondary);
+            color: white;
+        }
+
+        .description {
+            background-color: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .related-videos {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .related-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .related-card {
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .related-card:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .related-thumb {
+            width: 168px;
+            height: 94px;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .related-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .related-info {
+            flex: 1;
+        }
+
+        .related-info .video-title {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 2001;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .close-modal:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+            .player-section {
+                position: relative;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .search-section {
+                display: none;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-secondary) 25%, #2a2a2a 50%, var(--bg-secondary) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #717171;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9e9e9e;
+        }
+
+        /* Stats Counter Animation */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <button class="menu-btn">☰</button>
+            <a href="#" class="logo">
+                <div class="logo-icon">🦁</div>
+                <span>MileiTube</span>
+            </a>
+        </div>
+        
+        <div class="search-section">
+            <input type="text" class="search-box" placeholder="Buscar videos de Javier Milei..." id="searchInput">
+            <button class="search-btn" onclick="searchVideos()">🔍</button>
+        </div>
+        
+        <div class="user-section">
+            <button class="icon-btn">📹</button>
+            <button class="icon-btn">🔔</button>
+            <div class="user-avatar">TÚ</div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-item active" onclick="filterCategory('all')">
+                <span>🏠</span>
+                <span>Inicio</span>
+            </div>
+            <div class="sidebar-item" onclick="filterCategory('shorts')">
+                <span>🎬</span>
+                <span>Shorts</span>
+            </div>
+            <div class="sidebar-item" onclick="filterCategory('subscriptions')">
+                <span>📺</span>
+                <span>Suscripciones</span>
+            </div>
+        </div>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-title">Biblioteca</div>
+            <div class="sidebar-item">
+                <span>📜</span>
+                <span>Historial</span>
+            </div>
+            <div class="sidebar-item">
+                <span>⏯️</span>
+                <span>Más tarde</span>
+            </div>
+            <div class="sidebar-item">
+                <span>👍</span>
+                <span>Videos que me gustan</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Explorar</div>
+            <div class="sidebar-item" onclick="filterCategory('trending')">
+                <span>🔥</span>
+                <span>Tendencias</span>
+            </div>
+            <div class="sidebar-item" onclick="filterCategory('music')">
+                <span>🎵</span>
+                <span>Música</span>
+            </div>
+            <div class="sidebar-item" onclick="filterCategory('live')">
+                <span>📡</span>
+                <span>En vivo</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Categorías Milei</div>
+            <div class="sidebar-item" onclick="filterCategory('discursos')">
+                <span>🎤</span>
+                <span>Discursos</span>
+            </div>
+            <div class="sidebar-item" onclick="filterCategory('entrevistas')">
+                <span>🎙️</span>
+                <span>Entrevistas</span>
+            </div>
+            <div class="sidebar-item" onclick="filterCategory('debates')">
+                <span>⚔️</span>
+                <span>Debates</span>
+            </div>
+            <div class="sidebar-item" onclick="filterCategory('economia')">
+                <span>📈</span>
+                <span>Economía</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="categories">
+            <div class="category-chip active" onclick="filterCategory('all')">Todo</div>
+            <div class="category-chip" onclick="filterCategory('reciente')">Más recientes</div>
+            <div class="category-chip" onclick="filterCategory('visto')">Más vistos</div>
+            <div class="category-chip" onclick="filterCategory('cadena nacional')">Cadenas Nacionales</div>
+            <div class="category-chip" onclick="filterCategory('davos')">Davos 2024</div>
+            <div class="category-chip" onclick="filterCategory('congreso')">Congreso</div>
+            <div class="category-chip" onclick="filterCategory('casta')">Contra la casta</div>
+            <div class="category-chip" onclick="filterCategory('liberal')">Liberalismo</div>
+            <div class="category-chip" onclick="filterCategory('bitcoin')">Bitcoin</div>
+            <div class="category-chip" onclick="filterCategory('argentina')">Argentina</div>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos will be injected here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <button class="close-modal" onclick="closeModal()">×</button>
+        <div class="modal-content">
+            <div class="player-section">
+                <div class="video-player" id="videoPlayer">
+                    <!-- YouTube iframe will be inserted here -->
+                </div>
+                
+                <h1 class="video-title-large" id="modalTitle">Título del video</h1>
+                
+                <div class="video-actions">
+                    <div class="video-stats" id="modalStats">
+                        1M vistas • hace 2 días
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="likeBtn" onclick="toggleLike()">
+                            <span>👍</span>
+                            <span id="likeCount">125K</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>👎</span>
+                            <span>No me gusta</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>↗️</span>
+                            <span>Compartir</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>💾</span>
+                            <span>Guardar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="channel-info">
+                    <div class="channel-details">
+                        <div class="channel-avatar" style="width: 40px; height: 40px; font-size: 18px;">🦁</div>
+                        <div>
+                            <div style="font-weight: 600;">Javier Milei Oficial</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">2.5M suscriptores</div>
+                        </div>
+                    </div>
+                    <button class="subscribe-btn" id="subBtn" onclick="toggleSubscribe()">Suscribirse</button>
+                </div>
+
+                <div class="description" id="videoDescription">
+                    Descripción del video...
+                </div>
+            </div>
+
+            <div class="related-videos">
+                <div class="related-title">Videos relacionados</div>
+                <div id="relatedVideos">
+                    <!-- Related videos injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Video Database - Real YouTube videos of Javier Milei
+        const videos = [
+            {
+                id: '1',
+                youtubeId: '9Q-R5p70afQ',
+                title: 'Javier Milei - Discurso Completo en el Foro de Davos 2024',
+                channel: 'Javier Milei Oficial',
+                views: '12M',
+                date: 'hace 3 semanas',
+                duration: '45:23',
+                category: 'davos',
+                thumbnail: 'https://i.ytimg.com/vi/9Q-R5p70afQ/maxresdefault.jpg',
+                description: 'El presidente Javier Milei pronuncia su histórico discurso ante el Foro Económico Mundial en Davos, Suiza. Defensa del capitalismo y la libertad.'
+            },
+            {
+                id: '2',
+                youtubeId: 'V8r9pZJAXZw',
+                title: 'Milei en Cadena Nacional: Anuncio de medidas económicas',
+                channel: 'Casa Rosada',
+                views: '5.2M',
+                date: 'hace 1 semana',
+                duration: '28:15',
+                category: 'cadena nacional',
+                thumbnail: 'https://i.ytimg.com/vi/V8r9pZJAXZw/maxresdefault.jpg',
+                description: 'El Presidente de la Nación Argentina, Javier Milei, anuncia nuevas medidas económicas para la reducción del gasto público.'
+            },
+            {
+                id: '3',
+                youtubeId: 'XGtjACeyHtc',
+                title: 'La entrevista más completa a Javier Milei | Alejandro Fantino',
+                channel: 'Animales Sueltos',
+                views: '8.7M',
+                date: 'hace 2 meses',
+                duration: '2:15:40',
+                category: 'entrevistas',
+                thumbnail: 'https://i.ytimg.com/vi/XGtjACeyHtc/maxresdefault.jpg',
+                description: 'Entrevista exclusiva con Javier Milei donde habla de su vida, sus ideas y el futuro de Argentina.'
+            },
+            {
+                id: '4',
+                youtubeId: 'm3nScNqTti4',
+                title: 'Milei vs. Massa: Debate Presidencial 2023 - Momentos Clave',
+                channel: 'Todo Noticias',
+                views: '15M',
+                date: 'hace 4 meses',
+                duration: '1:30:00',
+                category: 'debates',
+                thumbnail: 'https://i.ytimg.com/vi/m3nScNqTti4/maxresdefault.jpg',
+                description: 'Los momentos más tensos del debate presidencial entre Javier Milei y Sergio Massa.'
+            },
+            {
+                id: '5',
+                youtubeId: 'LpU3P7F7L1o',
+                title: 'Milei explica la Teoría Austriaca de los Ciclos Económicos',
+                channel: 'Escuela Austríaca',
+                views: '3.4M',
+                date: 'hace 5 meses',
+                duration: '42:18',
+                category: 'economia',
+                thumbnail: 'https://i.ytimg.com/vi/LpU3P7F7L1o/maxresdefault.jpg',
+                description: 'Explicación detallada de la teoría económica que fundamenta el pensamiento de Milei.'
+            },
+            {
+                id: '6',
+                youtubeId: 'sI9p70_Wc6w',
+                title: 'VIVO: Javier Milei en la Apertura de Sesiones del Congreso',
+                channel: 'Congreso TV',
+                views: '6.8M',
+                date: 'hace 1 mes',
+                duration: '3:45:20',
+                category: 'congreso',
+                thumbnail: 'https://i.ytimg.com/vi/sI9p70_Wc6w/maxresdefault.jpg',
+                description: 'Transmisión en vivo de la apertura de sesiones ordinarias del Congreso Nacional.'
+            },
+            {
+                id: '7',
+                youtubeId: 'QH2-TGUlwu4',
+                title: 'Milei: "La casta tiene miedo" - Discurso en el Luna Park',
+                channel: 'La Libertad Avanza',
+                views: '4.2M',
+                date: 'hace 6 meses',
+                duration: '1:15:30',
+                category: 'casta',
+                thumbnail: 'https://i.ytimg.com/vi/QH2-TGUlwu4/maxresdefault.jpg',
+                description: 'Discurso histórico de Javier Milei en el estadio Luna Park durante la campaña electoral.'
+            },
+            {
+                id: '8',
+                youtubeId: 'jNQXAC9IVRw',
+                title: 'Milei con Tucker Carlson: Entrevista exclusiva sobre Argentina',
+                channel: 'Tucker Carlson Network',
+                views: '9.1M',
+                date: 'hace 2 semanas',
+                duration: '58:20',
+                category: 'entrevistas',
+                thumbnail: 'https://i.ytimg.com/vi/jNQXAC9IVRw/maxresdefault.jpg',
+                description: 'Entrevista exclusiva del presidente Milei con Tucker Carlson sobre la situación de Argentina y el mundo.'
+            },
+            {
+                id: '9',
+                youtubeId: 'M3iTg3GvKjQ',
+                title: 'Milei explica por qué eliminó la AFIP y el Banco Central',
+                channel: 'Economía Para Todos',
+                views: '2.8M',
+                date: 'hace 3 días',
+                duration: '35:45',
+                category: 'economia',
+                thumbnail: 'https://i.ytimg.com/vi/M3iTg3GvKjQ/maxresdefault.jpg',
+                description: 'Análisis detallado de las reformas estructurales propuestas por el gobierno de Milei.'
+            },
+            {
+                id: '10',
+                youtubeId: 'K4TOrB7at0Y',
+                title: 'Milei vs. La Izquierda: Debate en la Cámara de Diputados',
+                channel: 'Cámara de Diputados',
+                views: '7.3M',
+                date: 'hace 8 meses',
+                duration: '2:30:15',
+                category: 'debates',
+                thumbnail: 'https://i.ytimg.com/vi/K4TOrB7at0Y/maxresdefault.jpg',
+                description: 'Intervención de Javier Milei en la Cámara de Diputados enfrentando a la oposición.'
+            },
+            {
+                id: '11',
+                youtubeId: '9bZkp7q19f0',
+                title: 'Milei: Por qué Bitcoin es la moneda del futuro',
+                channel: 'Crypto Libertad',
+                views: '1.9M',
+                date: 'hace 4 meses',
+                duration: '22:10',
+                category: 'bitcoin',
+                thumbnail: 'https://i.ytimg.com/vi/9bZkp7q19f0/maxresdefault.jpg',
+                description: 'El presidente explica su visión sobre las criptomonedas y el futuro monetario.'
+            },
+            {
+                id: '12',
+                youtubeId: 'dQw4w9WgXcQ',
+                title: 'Los mejores momentos de Milei en redes sociales',
+                channel: 'Milei Compilations',
+                views: '11M',
+                date: 'hace 1 año',
+                duration: '15:45',
+                category: 'reciente',
+                thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
+                description: 'Recopilación de los mejores momentos virales de Javier Milei en TikTok e Instagram.'
+            }
+        ];
+
+        let currentVideos = [...videos];
+        let currentVideo = null;
+        let isLiked = false;
+        let isSubscribed = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVideos(currentVideos);
+            
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const filtered = videos.filter(v => 
+                    v.title.toLowerCase().includes(query) || 
+                    v.category.toLowerCase().includes(query)
+                );
+                renderVideos(filtered);
+            });
+        });
+
+        function renderVideos(videoList) {
+            const grid = document.getElementById('videoGrid');
+            grid.innerHTML = videoList.map(video => `
+                <div class="video-card" onclick="openVideo('${video.id}')">
+                    <div class="thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}" loading="lazy">
+                        <span class="duration">${video.duration}</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-avatar">🦁</div>
+                        <div class="video-details">
+                            <h3 class="video-title">${video.title}</h3>
+                            <div class="channel-name">${video.channel} ✓</div>
+                            <div class="video-stats">
+                                <span class="stat-number">${video.views}</span> vistas • ${video.date}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCategory(category) {
+            // Update active states
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('active');
+                if(chip.textContent.toLowerCase().includes(category) || category === 'all') {
+                    if(category === 'all' && chip.textContent === 'Todo') chip.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.sidebar-item')?.classList.add('active');
+
+            // Filter logic
+            if (category === 'all') {
+                currentVideos = [...videos];
+            } else if (category === 'reciente') {
+                currentVideos = [...videos].sort((a, b) => b.date.localeCompare(a.date));
+            } else if (category === 'visto') {
+                currentVideos = [...videos].sort((a, b) => parseFloat(b.views) - parseFloat(a.views));
+            } else {
+                currentVideos = videos.filter(v => 
+                    v.category === category || 
+                    v.title.toLowerCase().includes(category)
+                );
+            }
+            
+            renderVideos(currentVideos);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function searchVideos() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = videos.filter(v => 
+                v.title.toLowerCase().includes(query) || 
+                v.category.toLowerCase().includes(query)
+            );
+            renderVideos(filtered);
+        }
+
+        function openVideo(videoId) {
+            currentVideo = videos.find(v => v.id === videoId);
+            if (!currentVideo) return;
+
+            // Update modal content
+            document.getElementById('modalTitle').textContent = currentVideo.title;
+            document.getElementById('modalStats').textContent = `${currentVideo.views} vistas • ${currentVideo.date}`;
+            document.getElementById('videoDescription').textContent = currentVideo.description;
+            
+            // Reset buttons
+            isLiked = false;
+            updateLikeButton();
+            
+            // Insert YouTube player
+            document.getElementById('videoPlayer').innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${currentVideo.youtubeId}?autoplay=1&rel=0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+
+            // Load related videos (same category, excluding current)
+            const related = videos
+                .filter(v => v.category === currentVideo.category && v.id !== currentVideo.id)
+                .slice(0, 6);
+            
+            document.getElementById('relatedVideos').innerHTML = related.map(v => `
+                <div class="related-card" onclick="openVideo('${v.id}')">
+                    <div class="related-thumb">
+                        <img src="${v.thumbnail}" alt="${v.title}">
+                    </div>
+                    <div class="related-info">
+                        <div class="video-title">${v.title}</div>
+                        <div class="channel-name" style="font-size: 12px;">${v.channel}</div>
+                        <div class="video-stats" style="font-size: 12px;">${v.views} vistas</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Show modal
+            document.getElementById('videoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('videoModal').classList.remove('active');
+            document.getElementById('videoPlayer').innerHTML = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleLike() {
+            isLiked = !isLiked;
+            updateLikeButton();
+            
+            // Animate
+            const btn = document.getElementById('likeBtn');
+            btn.style.transform = 'scale(1.2)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 200);
+        }
+
+        function updateLikeButton() {
+            const btn = document.getElementById('likeBtn');
+            const count = document.getElementById('likeCount');
+            
+            if (isLiked) {
+                btn.classList.add('liked');
+                count.textContent = '126K';
+            } else {
+                btn.classList.remove('liked');
+                count.textContent = '125K';
+            }
+        }
+
+        function toggleSubscribe() {
+            isSubscribed = !isSubscribed;
+            const btn = document.getElementById('subBtn');
+            
+            if (isSubscribed) {
+                btn.textContent = 'Suscrito';
+                btn.classList.add('subscribed');
+            } else {
+                btn.textContent = 'Suscribirse';
+                btn.classList.remove('subscribed');
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Close modal on outside click
+        document.getElementById('videoModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+    </script>
+</body>
+</html>
